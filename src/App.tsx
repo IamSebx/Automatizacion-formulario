@@ -1,5 +1,16 @@
 import { useState } from 'react'
-import { generarPrueba } from './pdf/generar'
+import { generarPdf } from './pdf/generar'
+import type { DatosSolicitud } from './pdf/tipos'
+
+// Datos ficticios mientras no tenemos formulario (Módulo 3)
+const DATOS_PRUEBA: DatosSolicitud = {
+  tipoDoc: 'DNI',
+  numDoc: '00000001',
+  apPaterno: 'Quispe',
+  apMaterno: 'Mamani',
+  nombre1: 'Rosa',
+  nombre2: 'Elena',
+}
 
 function descargarPdf(bytes: Uint8Array, nombreArchivo: string): void {
   const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' })
@@ -21,7 +32,7 @@ function App() {
     setGenerando(true)
     setError(null)
     try {
-      const bytes = await generarPrueba()
+      const bytes = await generarPdf(DATOS_PRUEBA)
       descargarPdf(bytes, 'prueba.pdf')
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Ocurrió un error desconocido')
