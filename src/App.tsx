@@ -1,55 +1,84 @@
-import { useState } from 'react'
-import { generarPdf } from './pdf/generar'
-import type { DatosSolicitud } from './pdf/tipos'
+import { useEffect, useState, type FormEvent } from 'react'
+import './App.css'
+import { FormularioSolicitud } from './componentes/FormularioSolicitud'
+import { DATOS_EJEMPLO, DATOS_VACIOS } from './datos/datosIniciales'
+import type { ClaveDato, DatosSolicitud } from './pdf/tipos'
+import { cargarAsesora, extraerAsesora, guardarAsesora } from './utilidades/asesora'
+import { descargarPdf, nombreArchivoSolicitud } from './utilidades/descargar'
+import { hoy } from './utilidades/fechas'
 
-// Datos ficticios mientras no tenemos formulario (Módulo 3)
-const DATOS_PRUEBA: DatosSolicitud = {
-  tipoDoc: 'DNI',
-  numDoc: '00000001',
-  apPaterno: 'Quispe',
-  apMaterno: 'Mamani',
-  nombre1: 'Rosa',
-  nombre2: 'Elena',
+function datosParaClienteNuevo(): DatosSolicitud {
+  return { ...DATOS_VACIOS, ...cargarAsesora(), fechaAfiliacion: hoy(), evalFecha: hoy() }
 }
 
-function descargarPdf(bytes: Uint8Array, nombreArchivo: string): void {
-  const blob = new Blob([new Uint8Array(bytes)], { type: 'application/pdf' })
-  const url = URL.createObjectURL(blob)
-
-  const enlace = document.createElement('a')
-  enlace.href = url
-  enlace.download = nombreArchivo
-  enlace.click()
-
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+type Aviso = { tipo: 'exito'; texto: string } | { tipo: 'error'; texto: string }
 
 function App() {
+  const [datos, setDatos] = useState<DatosSolicitud>(datosParaClienteNuevo)
   const [generando, setGenerando] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [aviso, setAviso] = useState<Aviso | null>(null)
 
-  async function manejarClick() {
+  useEffect(() => {
+    guardarAsesora(extraerAsesora(datos))
+  }, [datos])
+
+  function actualizarDato<K extends ClaveDato>(clave: K, valor: DatosSolicitud[K]) {
+    setDatos((previos) => ({ ...previos, [clave]: valor }))
+  }
+
+  async function manejarEnvio(evento: FormEvent<HTMLFormElement>) {
+    evento.preventDefault() // evita que el navegador recargue la página
     setGenerando(true)
-    setError(null)
+    setAviso(null)
     try {
-      const bytes = await generarPdf(DATOS_PRUEBA)
-      descargarPdf(bytes, 'prueba.pdf')
+      const { generarPdf } = await import('./pdf/generar')
+      const bytes = await generarPdf(datos)
+      const nombre = nombreArchivoSolicitud(datos)
+      descargarPdf(bytes, nombre)
+      setAviso({ tipo: 'exito', texto: `Listo: se descargó ${nombre}. Revísalo antes de imprimir.` })
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Ocurrió un error desconocido')
+      setAviso({ tipo: 'error', texto: e instanceof Error ? e.message : 'Ocurrió un error desconocido' })
     } finally {
       setGenerando(false)
     }
   }
 
+  function nuevoCliente() {
+    if (!confirm('¿Borrar los datos para empezar con un cliente nuevo?')) return
+    setDatos((previos) => ({ ...datosParaClienteNuevo(), ...extraerAsesora(previos) }))
+    setAviso(null)
+  }
+
   return (
-    <main>
-      <h1>Formulario de convenios</h1>
+    <main className="contenedor">
+      <header className="cabecera">
+        <h1>Formulario de convenios</h1>
+        <p>Ingresa los datos una sola vez y descarga la solicitud lista para imprimir y firmar.</p>
+      </header>
 
-      <button onClick={manejarClick} disabled={generando}>
-        {generando ? 'Generando…' : 'Generar PDF de prueba'}
-      </button>
+      <form onSubmit={manejarEnvio}>
+        <FormularioSolicitud datos={datos} onCambio={actualizarDato} />
 
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
+        <div className="acciones">
+          <button type="submit" className="principal" disabled={generando}>
+            {generando ? 'Generando…' : 'Generar PDF'}
+          </button>
+          <button type="button" onClick={nuevoCliente}>
+            Nuevo cliente
+          </button>
+          {import.meta.env.DEV && (
+            <button type="button" onClick={() => setDatos(DATOS_EJEMPLO)}>
+              Cargar ejemplo
+            </button>
+          )}
+        </div>
+      </form>
+
+      {aviso && (
+        <p className={`aviso aviso-${aviso.tipo}`} role="status">
+          {aviso.texto}
+        </p>
+      )}
     </main>
   )
 }
