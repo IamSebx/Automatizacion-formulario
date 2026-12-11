@@ -7,6 +7,8 @@ import { CAMPOS_PAGINA_5 } from './paginas/pagina5'
 import { CAMPOS_PAGINA_6 } from './paginas/pagina6'
 import { CAMPOS_PAGINA_9 } from './paginas/pagina9'
 import { CAMPOS_PAGINA_10, CAMPOS_PAGINA_11 } from './paginas/subrogacion'
+import { FIRMAS_SIN_SEGURO } from './firmas'
+import { FIRMAS_CLIENTE_SIN_SEGURO } from './firmasCliente'
 import type { Campo } from './tipos'
 
 export const CAMPOS_SIN_SEGURO: Campo[] = [
@@ -21,4 +23,6 @@ export const CAMPOS_SIN_SEGURO: Campo[] = [
   ...CAMPOS_PAGINA_9,
   ...CAMPOS_PAGINA_10,
   ...CAMPOS_PAGINA_11,
+  ...FIRMAS_SIN_SEGURO,
+  ...FIRMAS_CLIENTE_SIN_SEGURO,
 ]

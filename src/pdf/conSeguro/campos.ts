@@ -1,3 +1,5 @@
+import { FIRMAS_CON_SEGURO } from '../firmas'
+import { FIRMAS_CLIENTE_CON_SEGURO } from '../firmasCliente'
 import type { Campo } from '../tipos'
 import { ANEXO_C, ENDOSO_SEGURO, FIRMAS_CONTRATO, HOJA_RESUMEN, PAGARE, SUBROGACION_1, SUBROGACION_2 } from './otrasPaginas'
 import { ANEXO_C_ANTERIOR, DECLARACION_PERSONAL, DECLARACIONES_DESGRAVAMEN, LUGAR_Y_FECHA_SALUD } from './rimac'
@@ -18,4 +20,6 @@ export const CAMPOS_CON_SEGURO: Campo[] = [
   ...SUBROGACION_1,
   ...SUBROGACION_2,
   ...ANEXO_C,
+  ...FIRMAS_CON_SEGURO,
+  ...FIRMAS_CLIENTE_CON_SEGURO,
 ]

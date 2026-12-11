@@ -31,3 +31,6 @@ dist-ssr
 
 # Plantillas PDF originales (se sirven desde Supabase Storage, nunca desde public/)
 plantillas-privadas/
+
+# Esquema y migraciones de la base de datos (solo en local, no se publican)
+supabase/

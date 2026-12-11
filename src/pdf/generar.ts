@@ -2,8 +2,9 @@ import { PDFDocument, PDFName, StandardFonts, rgb } from 'pdf-lib'
 import type { PDFFont, PDFPage } from 'pdf-lib'
 import { supabase } from '../servicios/supabase'
 import { FORMATOS } from './formatos'
-import { campoOculto, formatearFecha, prepararDatos } from './reglas'
-import type { CampoCeldas, CampoMarca, CampoTexto, DatosSolicitud } from './tipos'
+import { campoOculto, formatearFecha, marcaCoincide, prepararDatos } from './reglas'
+import type { PDFImage } from 'pdf-lib'
+import type { CampoCeldas, CampoImagen, CampoMarca, CampoTexto, DatosSolicitud, ImagenesFirma, RecursoImagen } from './tipos'
 
 const TINTA = rgb(0.05, 0.08, 0.25)
 const TAMANO_LETRA = 8
@@ -51,6 +52,8 @@ function aplicarFormato(texto: string, formato: CampoTexto['formato']): string {
       return formatearFecha(texto)
     case 'minusculas':
       return texto.toLowerCase()
+    case 'original':
+      return texto
     default:
       return texto.toUpperCase()
   }
@@ -126,17 +129,35 @@ function dibujarX(pagina: PDFPage, x: number, y: number, lado: number, fuente: P
   })
 }
 
-function debeMarcarse(campo: CampoMarca, valor: string): boolean {
-  return campo.valor === undefined ? valor !== '' : valor === campo.valor
+function dibujarImagen(pagina: PDFPage, campo: CampoImagen, imagen: PDFImage): void {
+  const escala = Math.min(campo.ancho / imagen.width, campo.alto / imagen.height)
+  const ancho = imagen.width * escala
+  const alto = imagen.height * escala
+  const x = campo.x + (campo.ancho - ancho) / 2
+  const yArriba = campo.y + (campo.alto - alto) / 2
+  pagina.drawImage(imagen, { x, y: desdeAbajo(pagina, yArriba + alto), width: ancho, height: alto })
 }
 
-export async function generarPdf(datosOriginales: DatosSolicitud): Promise<Uint8Array> {
+async function incrustarImagenes(pdf: PDFDocument, imagenes: ImagenesFirma): Promise<Partial<Record<RecursoImagen, PDFImage>>> {
+  const incrustadas: Partial<Record<RecursoImagen, PDFImage>> = {}
+  for (const [recurso, bytes] of Object.entries(imagenes) as [RecursoImagen, Uint8Array | undefined][]) {
+    if (bytes) incrustadas[recurso] = await pdf.embedPng(bytes)
+  }
+  return incrustadas
+}
+
+function debeMarcarse(campo: CampoMarca, valor: string): boolean {
+  return campo.valor === undefined ? valor !== '' : marcaCoincide(campo.clave, campo.valor, valor)
+}
+
+export async function generarPdf(datosOriginales: DatosSolicitud, imagenes: ImagenesFirma = {}): Promise<Uint8Array> {
   const datos = prepararDatos(datosOriginales)
   const formato = FORMATOS[datos.formato] ?? FORMATOS.SIN_SEGURO
   const pdf = await PDFDocument.load((await cargarPlantilla(formato.archivo, formato.nombre)).slice(0))
   quitarAnotaciones(pdf)
   const fuente = await pdf.embedFont(StandardFonts.Helvetica)
   const fuenteNegrita = await pdf.embedFont(StandardFonts.HelveticaBold)
+  const imagenesPdf = await incrustarImagenes(pdf, imagenes)
   const paginas = pdf.getPages()
 
   for (const campo of formato.campos) {
@@ -147,6 +168,12 @@ export async function generarPdf(datosOriginales: DatosSolicitud): Promise<Uint8
 
     if (campo.tipo === 'fijo') {
       dibujarX(pagina, campo.x, campo.y, campo.lado, fuenteNegrita)
+      continue
+    }
+
+    if (campo.tipo === 'imagen') {
+      const imagen = imagenesPdf[campo.recurso]
+      if (imagen) dibujarImagen(pagina, campo, imagen)
       continue
     }
 

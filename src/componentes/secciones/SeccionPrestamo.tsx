@@ -1,4 +1,7 @@
 import { PERIODOS_GRACIA, PLAZOS, TIPOS_OPERACION } from '../../datos/opciones'
+import { separarMultiple } from '../../pdf/reglas'
+import type { TipoOperacion } from '../../pdf/tipos'
+import { CampoCasillasMultiples } from '../CampoCasillasMultiples'
 import { CampoEntrada } from '../CampoEntrada'
 import { CampoSeleccion } from '../CampoSeleccion'
 import type { PropsSeccion } from './tipos'
@@ -8,15 +11,19 @@ export function SeccionPrestamo({ datos, onCambio }: PropsSeccion) {
     <fieldset className="seccion">
       <legend>A. Datos del préstamo</legend>
       <div className="grilla">
-        <CampoSeleccion
-          etiqueta="Tipo de operación"
-          valor={datos.tipoOperacion}
+        <CampoCasillasMultiples
+          etiqueta="Tipo de operación (puedes marcar varios)"
+          seleccionados={separarMultiple(datos.tipoOperacion) as TipoOperacion[]}
           opciones={TIPOS_OPERACION}
-          onCambio={(valor) => {
-            onCambio('tipoOperacion', valor)
-            if (valor === 'SUBROGADO') onCambio('tieneCompraDeuda', true)
+          onCambio={(seleccionados) => {
+            const anteriores = separarMultiple(datos.tipoOperacion)
+            onCambio('tipoOperacion', seleccionados.join(','))
+            if (seleccionados.includes('SUBROGADO') && !anteriores.includes('SUBROGADO')) {
+              onCambio('tieneCompraDeuda', true)
+            }
           }}
           requerido
+          columnas={2}
         />
         <CampoEntrada
           etiqueta="Monto solicitado (S/)"

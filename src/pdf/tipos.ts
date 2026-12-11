@@ -17,7 +17,7 @@ export type NivelEducacion = '' | 'SECUNDARIA' | 'TECNICA' | 'SUPERIOR' | 'UNIVE
 export type EstadoCivil = '' | 'SOLTERO' | 'CASADO' | 'VIUDO' | 'DIVORCIADO'
 export type TipoVivienda = '' | 'PROPIA' | 'FINANCIADA' | 'ALQUILADA' | 'FAMILIAR'
 export type CondicionLaboral = '' | 'DEPENDIENTE' | 'PROF_INDEPENDIENTE' | 'INDEP_NEGOCIO' | 'RENTISTA' | 'OTROS'
-export type TipoOperacion = '' | 'NUEVO' | 'SUBROGADO' | 'RENOVADO' | 'OTROS'
+export type TipoOperacion = 'NUEVO' | 'SUBROGADO' | 'RENOVADO' | 'OTROS'
 export type Plazo = '' | '12' | '24' | '36' | '48' | '60' | '72' | 'OTRO'
 export type PeriodoGracia = '' | '1' | '2' | 'OTRO'
 export type EntregaCronograma = 'OFICINA' | 'CORREO'
@@ -36,9 +36,17 @@ export interface DatosSolicitud extends Record<ClaveDeuda, string>, Record<Clave
   codigoJefe: string
   jefeNombre: string
   asesorNombre: string
+  asesorDni: string
+  asesorCodigo: string
+  incluirFirmas: boolean
+  supervisoraDni: string
+  supervisoraCodigo: string
+  clienteFirmaPath: string
+  clienteHuellaPath: string
   tasa: string
 
-  tipoOperacion: TipoOperacion
+  /** Uno o varios TipoOperacion separados por coma, ej. "SUBROGADO,RENOVADO". */
+  tipoOperacion: string
   montoSolicitado: string
   montoAprobado: string
   plazo: Plazo
@@ -201,6 +209,9 @@ export interface DatosDerivados {
   subTotalTar: string
   subTotal: string
   localidadFecha: string
+  asesorEtiqueta: string
+  asesorCodigoTexto: string
+  supervisoraCodigoTexto: string
 }
 
 export type DatosPdf = DatosSolicitud & DatosDerivados
@@ -228,7 +239,7 @@ export interface CampoTexto extends CampoBase {
   ancho: number
   alto: number
   tamano?: number
-  formato?: 'fecha' | 'minusculas'
+  formato?: 'fecha' | 'minusculas' | 'original'
   centrar?: boolean
 }
 
@@ -255,4 +266,19 @@ export interface CampoMarca extends CampoBase {
   lado: number
 }
 
-export type Campo = CampoTexto | CampoMarca | CampoCeldas | CampoFijo
+export type RecursoImagen = 'firmaAsesor' | 'selloSupervisora' | 'firmaCliente' | 'huellaCliente'
+
+export type ImagenesFirma = Partial<Record<RecursoImagen, Uint8Array>>
+
+export interface CampoImagen {
+  tipo: 'imagen'
+  pagina: number
+  soloSi?: ClaveBooleana
+  recurso: RecursoImagen
+  x: number
+  y: number
+  ancho: number
+  alto: number
+}
+
+export type Campo = CampoTexto | CampoMarca | CampoCeldas | CampoFijo | CampoImagen

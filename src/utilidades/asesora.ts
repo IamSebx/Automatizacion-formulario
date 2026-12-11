@@ -2,10 +2,12 @@ import type { DatosSolicitud } from '../pdf/tipos'
 
 const CLAVE_ALMACENAMIENTO = 'formulario-convenios:asesora'
 
-const CLAVES_ASESORA = [
+export const CLAVES_ASESORA = [
   'codigoJefe',
   'jefeNombre',
   'asesorNombre',
+  'asesorDni',
+  'asesorCodigo',
   'localidad',
   'evalOficina',
   'evalTerritorio',

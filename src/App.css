@@ -335,3 +335,129 @@
   font-size: 0.85rem;
   color: var(--texto-suave);
 }
+
+.firmas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.firma-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.firma-titulo {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.firma-vista {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 110px;
+  padding: 8px;
+  border: 1px dashed var(--borde);
+  border-radius: 6px;
+  background: #fff;
+}
+.firma-vista img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.boton-archivo {
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.boton-archivo:has(input:disabled) {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.estado-cliente {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.estado-cliente.guardado {
+  color: #1d7a46;
+}
+.estado-cliente.pendiente {
+  color: #a15c00;
+}
+
+.historial {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.historial-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.historial-cabecera h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--azul);
+}
+.historial-tabla {
+  overflow-x: auto;
+}
+.historial-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.historial-tabla th,
+.historial-tabla td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  white-space: nowrap;
+}
+.historial-tabla th {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.historial-tabla tr.actual td {
+  background: #eef4ff;
+}
+.historial-acciones {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.etiqueta-grupo {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+.casillas-en-linea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  min-height: 38px;
+  align-items: center;
+}
+.casillas-en-linea .casilla {
+  margin-bottom: 0;
+}
+
+.firmas-cliente {
+  grid-template-columns: minmax(220px, 2fr) minmax(140px, 1fr);
+}
+.firma-vista-huella img {
+  max-width: 90px;
+}
+.firma-botones {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}

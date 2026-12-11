@@ -18,8 +18,21 @@ const SECCIONES_OPCIONALES = [
 
 export function campoOculto(campo: Campo, datos: DatosPdf): boolean {
   if (campo.soloSi && !datos[campo.soloSi]) return true
-  if (campo.tipo === 'fijo') return false
+  if (campo.tipo === 'fijo' || campo.tipo === 'imagen') return false
   return SECCIONES_OPCIONALES.some(({ activa, prefijo }) => !datos[activa] && campo.clave.startsWith(prefijo))
+}
+
+const CLAVES_MULTIPLES: ReadonlySet<string> = new Set(['tipoOperacion'])
+
+export function separarMultiple(valor: string): string[] {
+  return valor
+    .split(',')
+    .map((parte) => parte.trim())
+    .filter(Boolean)
+}
+
+export function marcaCoincide(clave: string, valorCampo: string, valorDato: string): boolean {
+  return CLAVES_MULTIPLES.has(clave) ? separarMultiple(valorDato).includes(valorCampo) : valorDato === valorCampo
 }
 
 export function formatearFecha(iso: string): string {
@@ -97,6 +110,9 @@ function calcularDerivados(datos: DatosSolicitud): DatosDerivados {
     subTotalTar: totales.tarjetas,
     subTotal: totales.total,
     localidadFecha: [datos.localidad.trim(), formatearFecha(datos.evalFecha)].filter(Boolean).join(', '),
+    asesorEtiqueta: datos.asesorNombre.trim() ? 'Asesor' : '',
+    asesorCodigoTexto: datos.asesorCodigo.trim() ? `Código ${datos.asesorCodigo.trim()}` : '',
+    supervisoraCodigoTexto: datos.supervisoraCodigo.trim() ? `Código ${datos.supervisoraCodigo.trim()}` : '',
   }
 }
 
@@ -159,6 +175,13 @@ export function esSeguroMancomunado(datos: DatosSolicitud): boolean {
 }
 
 export function validarSolicitud(datos: DatosSolicitud): string | null {
+  if (separarMultiple(datos.tipoOperacion).length === 0) {
+    return 'Marca al menos un tipo de operación en la sección A.'
+  }
+  const cuenta = datos.evalCuenta.trim()
+  if (cuenta && cuenta.length !== 18 && cuenta.length !== 20) {
+    return `La cuenta asociada debe tener 18 o 20 dígitos (tiene ${cuenta.length}).`
+  }
   if (datos.formato !== 'CON_SEGURO') return null
   if (esSeguroMancomunado(datos) && !datos.tieneConyuge) {
     return 'El seguro mancomunado incluye al cónyuge. Marca "El cliente tiene cónyuge" en la sección E y completa sus datos.'

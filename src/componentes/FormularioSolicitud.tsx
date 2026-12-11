@@ -12,14 +12,21 @@ import { SeccionPrestamo } from './secciones/SeccionPrestamo'
 import { SeccionReferencias } from './secciones/SeccionReferencias'
 import { SeccionSalud } from './secciones/SeccionSalud'
 import { SeccionSeguro } from './secciones/SeccionSeguro'
+import type { ReactNode } from 'react'
 import type { PropsSeccion } from './secciones/tipos'
 
 export type { ActualizarDato } from './secciones/tipos'
 
-export function FormularioSolicitud({ datos, onCambio }: PropsSeccion) {
+interface PropsFormularioSolicitud extends PropsSeccion {
+  despuesDeAsesora?: ReactNode
+  alFinal?: ReactNode
+}
+
+export function FormularioSolicitud({ datos, onCambio, despuesDeAsesora, alFinal }: PropsFormularioSolicitud) {
   return (
     <>
       <SeccionAsesora datos={datos} onCambio={onCambio} />
+      {despuesDeAsesora}
       <SeccionPrestamo datos={datos} onCambio={onCambio} />
       {datos.formato === 'CON_SEGURO' && <SeccionSeguro datos={datos} onCambio={onCambio} />}
       <SeccionPersonal datos={datos} onCambio={onCambio} />
@@ -36,6 +43,7 @@ export function FormularioSolicitud({ datos, onCambio }: PropsSeccion) {
       <SeccionEvaluacion datos={datos} onCambio={onCambio} />
 
       <SeccionCompraDeuda datos={datos} onCambio={onCambio} />
+      {alFinal}
     </>
   )
 }

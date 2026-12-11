@@ -10,6 +10,9 @@ export const DATOS_VACIOS: DatosSolicitud = {
   ...DEUDAS_VACIAS,
   ...RESPUESTAS_SALUD_POR_DEFECTO,
   fechaAfiliacion: '', localidad: 'Trujillo', codigoJefe: '', jefeNombre: '', asesorNombre: '', tasa: '',
+  asesorDni: '', asesorCodigo: '', incluirFirmas: true,
+  supervisoraDni: '', supervisoraCodigo: '',
+  clienteFirmaPath: '', clienteHuellaPath: '',
 
   tipoOperacion: '', montoSolicitado: '', montoAprobado: '',
   plazo: '', plazoOtro: '', gracia: '', graciaOtro: '', fechaPago: '', codigoCampana: '',

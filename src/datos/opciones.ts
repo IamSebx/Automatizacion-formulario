@@ -20,7 +20,6 @@ import type {
 } from '../pdf/tipos'
 
 export const TIPOS_OPERACION: readonly Opcion<TipoOperacion>[] = [
-  { valor: '', etiqueta: 'Seleccionar…' },
   { valor: 'NUEVO', etiqueta: 'Nuevo' },
   { valor: 'SUBROGADO', etiqueta: 'Subrogado' },
   { valor: 'RENOVADO', etiqueta: 'Renovado' },

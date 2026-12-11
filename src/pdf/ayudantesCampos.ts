@@ -1,4 +1,14 @@
-import type { Campo, CampoCeldas, CampoFijo, CampoMarca, CampoTexto, ClaveBooleana, ClaveTexto } from './tipos'
+import type {
+  Campo,
+  CampoCeldas,
+  CampoFijo,
+  CampoImagen,
+  CampoMarca,
+  CampoTexto,
+  ClaveBooleana,
+  ClaveTexto,
+  RecursoImagen,
+} from './tipos'
 
 type Extras = Pick<CampoTexto, 'formato' | 'centrar' | 'tamano'>
 
@@ -28,6 +38,10 @@ export function enPagina(pagina: number) {
 
     fijo(x: number, y: number, lado = 10): CampoFijo {
       return { tipo: 'fijo', pagina, x, y, lado }
+    },
+
+    imagen(recurso: RecursoImagen, x1: number, y1: number, x2: number, y2: number): CampoImagen {
+      return { tipo: 'imagen', pagina, recurso, x: x1, y: y1, ancho: x2 - x1, alto: y2 - y1 }
     },
   }
 }

@@ -47,11 +47,11 @@ export function SeccionEvaluacion({ datos, onCambio }: PropsSeccion) {
         <CampoEntrada
           etiqueta="Cuenta asociada"
           valor={datos.evalCuenta}
-          onCambio={(valor) => onCambio('evalCuenta', valor)}
+          onCambio={(valor) => onCambio('evalCuenta', valor.replace(/\D/g, ''))}
           modoTeclado="numeric"
           maxLongitud={20}
-          patron={'\\d{20}'}
-          ayuda="20 dígitos, uno por casilla"
+          patron={'\\d{18}|\\d{20}'}
+          ayuda="18 o 20 dígitos, uno por casilla"
           columnas={2}
         />
         <CampoEntrada
