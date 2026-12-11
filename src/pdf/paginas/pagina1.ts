@@ -4,27 +4,24 @@ import type { Campo } from '../tipos'
 const { caja, linea, marca, celdas, fijo } = enPagina(1)
 
 export const CAMPOS_PAGINA_1: Campo[] = [
-  // ---------- Cabecera ----------
   celdas('fechaAfiliacion', [462.1, 474.8, 487.9, 501.0, 514.3, 527.5, 540.7, 553.9, 566.5], 57.2, 5.4, {
     tamano: 5.5,
     formato: 'fechaDigitos',
   }),
-  fijo(90.7, 141.4),               // RETAIL: siempre
-  fijo(304.7, 141.4),              // PAGO DE HABERES: siempre NO
+  fijo(90.7, 141.4),
+  fijo(304.7, 141.4),
   linea('tasa', 338.5, 354.5, 150.6, { centrar: true }),
-  fijo(546.5, 141.4),              // FUVEX: siempre
+  fijo(546.5, 141.4),
   celdas('codigoJefe', [34.6, 48.8, 63.0, 77.2, 91.3, 105.5, 119.7, 133.9, 148.0], 183.9, 14.1),
   caja('jefeNombre', 157.0, 183.9, 196.9, 14.1),
   caja('asesorNombre', 363.5, 183.9, 196.9, 14.1),
 
-  // ---------- A. Datos del préstamo ----------
   marca('tipoOperacion', 'NUEVO', 52.4, 236.9),
   marca('tipoOperacion', 'SUBROGADO', 174.3, 236.9),
   marca('tipoOperacion', 'RENOVADO', 284.0, 236.9),
   marca('tipoOperacion', 'OTROS', 411.1, 236.9),
   caja('montoSolicitado', 28.5, 263.5, 77.8, 12.8),
   caja('montoAprobado', 28.5, 287.5, 77.8, 13.0),
-  // Plazo: fila de celdas con bordes en 133.5 146.2 160.4 174.6 188.8 203.1 217.3 236.7
   marca('plazo', '12', 135.4, 274.3, 9),
   marca('plazo', '24', 148.8, 274.3, 9),
   marca('plazo', '36', 163.0, 274.3, 9),
@@ -39,7 +36,6 @@ export const CAMPOS_PAGINA_1: Campo[] = [
   caja('fechaPago', 470.0, 263.8, 98.1, 14.3),
   caja('codigoCampana', 470.0, 285.7, 98.1, 14.3),
 
-  // ---------- B. Datos personales ----------
   marca('tipoDoc', 'DNI', 50.2, 342.8),
   marca('tipoDoc', 'CE', 83.1, 342.8),
   marca('tipoDoc', 'DIP', 116.1, 342.8),
@@ -65,7 +61,6 @@ export const CAMPOS_PAGINA_1: Campo[] = [
   linea('dependientes', 350.1, 387.8, 454.0, { centrar: true }),
   linea('email', 415.5, 566.7, 453.9, { formato: 'minusculas' }),
 
-  // ---------- C. Domicilio ----------
   marca('vivienda', 'PROPIA', 127.9, 485.3),
   marca('vivienda', 'FINANCIADA', 232.4, 485.3),
   marca('vivienda', 'ALQUILADA', 356.4, 485.3),
@@ -83,7 +78,6 @@ export const CAMPOS_PAGINA_1: Campo[] = [
   linea('celular', 313.4, 452.6, 545.3),
   linea('domReferencia', 119.0, 566.7, 558.1),
 
-  // ---------- D. Datos laborales ----------
   marca('labTipo', 'DEPENDIENTE', 27.8, 590.4),
   marca('labTipo', 'PROF_INDEPENDIENTE', 120.6, 590.4),
   marca('labTipo', 'INDEP_NEGOCIO', 232.5, 590.4),
@@ -111,7 +105,6 @@ export const CAMPOS_PAGINA_1: Campo[] = [
   marca('pctOtros', undefined, 358.0, 661.6),
   linea('pctOtros', 518.4, 548.1, 669.4, { centrar: true }),
 
-  // ---------- E. Cónyuge (solo si tieneConyuge) ----------
   marca('cyTipoDoc', 'DNI', 49.6, 708.9),
   marca('cyTipoDoc', 'CE', 82.4, 708.9),
   marca('cyTipoDoc', 'DIP', 115.4, 708.9),

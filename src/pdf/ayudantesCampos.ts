@@ -1,6 +1,6 @@
-import type { CampoCeldas, CampoFijo, CampoMarca, CampoTexto, ClaveTexto } from './tipos'
+import type { Campo, CampoCeldas, CampoFijo, CampoMarca, CampoTexto, ClaveBooleana, ClaveTexto } from './tipos'
 
-type Extras = Pick<CampoTexto, 'formato' | 'centrar'>
+type Extras = Pick<CampoTexto, 'formato' | 'centrar' | 'tamano'>
 
 export function enPagina(pagina: number) {
   return {
@@ -30,4 +30,12 @@ export function enPagina(pagina: number) {
       return { tipo: 'fijo', pagina, x, y, lado }
     },
   }
+}
+
+export function enOtraPagina(campos: Campo[], pagina: number): Campo[] {
+  return campos.map((campo) => ({ ...campo, pagina }))
+}
+
+export function soloSi(activa: ClaveBooleana, campos: Campo[]): Campo[] {
+  return campos.map((campo) => ({ ...campo, soloSi: activa }))
 }

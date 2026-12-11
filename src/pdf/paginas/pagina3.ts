@@ -4,11 +4,9 @@ import type { Campo } from '../tipos'
 const { caja, linea, marca, celdas } = enPagina(3)
 
 export const CAMPOS_PAGINA_3: Campo[] = [
-  // ---------- K. Registro de firmas: solo los nombres (la firma es a mano) ----------
   linea('titularNombreCompleto', 126.4, 298.8, 217.3),
   linea('cyNombreCompleto', 393.2, 565.6, 217.3),
 
-  // ---------- Datos del fiador (solo si tieneFiador) ----------
   caja('fiaNombre', 154.3, 267.6, 144.5, 13.3),
   caja('fiaDoc', 384.8, 267.6, 183.6, 13.3),
   caja('fiaDireccion', 27.1, 305.6, 291.7, 13.3),
@@ -23,14 +21,11 @@ export const CAMPOS_PAGINA_3: Campo[] = [
   caja('fiaOtrosIngresos', 337.6, 374.6, 114.2, 13.0),
   caja('fiaPatrimonio', 454.7, 374.5, 113.7, 13.0),
 
-  // ---------- L. Evaluación Banco ----------
-  // Los cuadraditos SI / NO miden 9.2 x 7.2: la X se centra en uno de 7.2
   marca('evalAprobada', 'SI', 109.6, 553.4, 7.2),
   marca('evalAprobada', 'NO', 148.1, 553.4, 7.2),
   celdas('evalFecha', [252.6, 273.4, 294.7, 329.0], 552.2, 13.3, { formato: 'fechaPartes' }),
   caja('evalOficina', 27.3, 587.7, 128.6, 13.0),
   caja('evalTerritorio', 158.7, 587.7, 87.3, 13.0),
-  // La primera celda de "Registro func." ya trae impresa la "P"
   celdas('evalRegistro', [259.3, 271.0, 282.6, 294.2, 305.8, 317.4, 329.0], 587.7, 13.0),
   celdas(
     'evalCuenta',

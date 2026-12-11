@@ -1,10 +1,15 @@
 import { CampoEntrada } from '../CampoEntrada'
+import { SeccionOpcional } from '../SeccionOpcional'
 import type { PropsSeccion } from './tipos'
 
 export function SeccionPatrimonio({ datos, onCambio }: PropsSeccion) {
   return (
-    <fieldset className="seccion">
-      <legend>F. Información patrimonial</legend>
+    <SeccionOpcional
+      titulo="F. Información patrimonial"
+      etiquetaCasilla="El cliente declara patrimonio"
+      activa={datos.tienePatrimonio}
+      onCambiarActiva={(activa) => onCambio('tienePatrimonio', activa)}
+    >
       <div className="grilla">
         <CampoEntrada
           etiqueta="Inmueble (dirección)"
@@ -43,6 +48,6 @@ export function SeccionPatrimonio({ datos, onCambio }: PropsSeccion) {
           modoTeclado="decimal"
         />
       </div>
-    </fieldset>
+    </SeccionOpcional>
   )
 }

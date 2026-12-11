@@ -6,6 +6,7 @@ const CLAVES_ASESORA = [
   'codigoJefe',
   'jefeNombre',
   'asesorNombre',
+  'localidad',
   'evalOficina',
   'evalTerritorio',
   'evalRegistro',
@@ -19,11 +20,12 @@ export function extraerAsesora(datos: DatosSolicitud): DatosAsesora {
   return asesora
 }
 
-export function guardarAsesora(asesora: DatosAsesora): void {
+export function guardarAsesora(asesora: DatosAsesora): boolean {
   try {
     localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(asesora))
+    return true
   } catch {
-    // Navegador en modo privado o sin espacio: no es grave, solo no se recuerda.
+    return false
   }
 }
 

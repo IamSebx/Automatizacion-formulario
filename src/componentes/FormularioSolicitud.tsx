@@ -1,4 +1,5 @@
 import { SeccionAsesora } from './secciones/SeccionAsesora'
+import { SeccionCompraDeuda } from './secciones/SeccionCompraDeuda'
 import { SeccionConyuge } from './secciones/SeccionConyuge'
 import { SeccionDomicilio } from './secciones/SeccionDomicilio'
 import { SeccionEnvio } from './secciones/SeccionEnvio'
@@ -9,6 +10,8 @@ import { SeccionPatrimonio } from './secciones/SeccionPatrimonio'
 import { SeccionPersonal } from './secciones/SeccionPersonal'
 import { SeccionPrestamo } from './secciones/SeccionPrestamo'
 import { SeccionReferencias } from './secciones/SeccionReferencias'
+import { SeccionSalud } from './secciones/SeccionSalud'
+import { SeccionSeguro } from './secciones/SeccionSeguro'
 import type { PropsSeccion } from './secciones/tipos'
 
 export type { ActualizarDato } from './secciones/tipos'
@@ -16,22 +19,23 @@ export type { ActualizarDato } from './secciones/tipos'
 export function FormularioSolicitud({ datos, onCambio }: PropsSeccion) {
   return (
     <>
-      {/* Página 1 */}
       <SeccionAsesora datos={datos} onCambio={onCambio} />
       <SeccionPrestamo datos={datos} onCambio={onCambio} />
+      {datos.formato === 'CON_SEGURO' && <SeccionSeguro datos={datos} onCambio={onCambio} />}
       <SeccionPersonal datos={datos} onCambio={onCambio} />
       <SeccionDomicilio datos={datos} onCambio={onCambio} />
       <SeccionLaboral datos={datos} onCambio={onCambio} />
       <SeccionConyuge datos={datos} onCambio={onCambio} />
+      {datos.formato === 'CON_SEGURO' && <SeccionSalud datos={datos} onCambio={onCambio} />}
 
-      {/* Página 2 */}
       <SeccionPatrimonio datos={datos} onCambio={onCambio} />
       <SeccionReferencias datos={datos} onCambio={onCambio} />
       <SeccionEnvio datos={datos} onCambio={onCambio} />
 
-      {/* Página 3 */}
       <SeccionFiador datos={datos} onCambio={onCambio} />
       <SeccionEvaluacion datos={datos} onCambio={onCambio} />
+
+      <SeccionCompraDeuda datos={datos} onCambio={onCambio} />
     </>
   )
 }

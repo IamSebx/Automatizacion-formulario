@@ -1,15 +1,21 @@
 import type { Opcion } from '../componentes/CampoSeleccion'
+import type { MonedaDeuda } from '../pdf/deudas'
 import type {
   Afiliacion,
   CondicionLaboral,
   EntregaCronograma,
   EstadoCivil,
+  Formato,
   NivelEducacion,
+  OpcionPagoAnticipado,
   PeriodoGracia,
   Plazo,
+  Sexo,
   SiNo,
   TipoDocumento,
   TipoOperacion,
+  TipoActividadRiesgo,
+  TipoSeguro,
   TipoVivienda,
 } from '../pdf/tipos'
 
@@ -37,6 +43,18 @@ export const PERIODOS_GRACIA: readonly Opcion<PeriodoGracia>[] = [
   { valor: '1', etiqueta: '1 mes' },
   { valor: '2', etiqueta: '2 meses' },
   { valor: 'OTRO', etiqueta: 'Otro' },
+]
+
+export const SEXOS: readonly Opcion<Sexo>[] = [
+  { valor: '', etiqueta: 'Seleccionar…' },
+  { valor: 'F', etiqueta: 'Femenino' },
+  { valor: 'M', etiqueta: 'Masculino' },
+]
+
+export const TIPOS_ACTIVIDAD_RIESGO: readonly Opcion<TipoActividadRiesgo>[] = [
+  { valor: '', etiqueta: 'Seleccionar…' },
+  { valor: 'AFICIONADO', etiqueta: 'Aficionado' },
+  { valor: 'PROFESIONAL', etiqueta: 'Profesional' },
 ]
 
 export const TIPOS_DOCUMENTO: readonly Opcion<TipoDocumento>[] = [
@@ -94,3 +112,31 @@ export const OPCIONES_SI_NO: readonly Opcion<SiNo>[] = [
   { valor: 'NO', etiqueta: 'No' },
   { valor: '', etiqueta: 'No marcar' },
 ]
+
+export const MONEDAS_DEUDA: readonly Opcion<MonedaDeuda>[] = [
+  { valor: '', etiqueta: '—' },
+  { valor: 'PEN', etiqueta: 'S/' },
+  { valor: 'USD', etiqueta: 'US$' },
+]
+
+export const OPCIONES_PAGO_ANTICIPADO: readonly Opcion<OpcionPagoAnticipado>[] = [
+  { valor: '', etiqueta: 'Seleccionar…' },
+  { valor: 'CUOTA', etiqueta: 'Reducción del monto de la cuota' },
+  { valor: 'PLAZO', etiqueta: 'Reducción del plazo de la deuda' },
+]
+
+export const OPCIONES_FORMATO: readonly Opcion<Formato>[] = [
+  { valor: 'SIN_SEGURO', etiqueta: 'Sin seguro' },
+  { valor: 'CON_SEGURO', etiqueta: 'Con seguro de desgravamen' },
+]
+
+export const TIPOS_SEGURO: readonly Opcion<TipoSeguro>[] = [
+  { valor: '', etiqueta: 'Seleccionar…' },
+  { valor: 'INDIVIDUAL_CONVENCIONAL', etiqueta: 'Individual convencional' },
+  { valor: 'MANCOMUNADO_CONVENCIONAL', etiqueta: 'Mancomunado convencional' },
+  { valor: 'POLIZA_ENDOSADA', etiqueta: 'Póliza endosada' },
+  { valor: 'INDIVIDUAL_DEVOLUCION', etiqueta: 'Individual con devolución' },
+  { valor: 'MANCOMUNADO_DEVOLUCION', etiqueta: 'Mancomunado con devolución' },
+]
+
+export const SEGUROS_CON_DEVOLUCION: readonly TipoSeguro[] = ['INDIVIDUAL_DEVOLUCION', 'MANCOMUNADO_DEVOLUCION']

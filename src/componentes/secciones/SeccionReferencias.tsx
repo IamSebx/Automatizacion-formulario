@@ -1,10 +1,15 @@
 import { CampoEntrada } from '../CampoEntrada'
+import { SeccionOpcional } from '../SeccionOpcional'
 import type { PropsSeccion } from './tipos'
 
 export function SeccionReferencias({ datos, onCambio }: PropsSeccion) {
   return (
-    <fieldset className="seccion">
-      <legend>G. Referencias</legend>
+    <SeccionOpcional
+      titulo="G. Referencias"
+      etiquetaCasilla="El cliente tiene referencias"
+      activa={datos.tieneReferencias}
+      onCambiarActiva={(activa) => onCambio('tieneReferencias', activa)}
+    >
       <div className="grilla">
         <CampoEntrada
           etiqueta="Referencia personal (nombre y apellidos)"
@@ -43,6 +48,6 @@ export function SeccionReferencias({ datos, onCambio }: PropsSeccion) {
           onCambio={(valor) => onCambio('refComTel2', valor)}
         />
       </div>
-    </fieldset>
+    </SeccionOpcional>
   )
 }

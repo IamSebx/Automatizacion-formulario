@@ -1,4 +1,17 @@
+import type { ClaveDeuda } from './deudas'
+import type { ClaveSalud, RespuestaSalud } from './salud'
+
+export type Formato = 'SIN_SEGURO' | 'CON_SEGURO'
+export type TipoSeguro =
+  | ''
+  | 'INDIVIDUAL_CONVENCIONAL'
+  | 'MANCOMUNADO_CONVENCIONAL'
+  | 'POLIZA_ENDOSADA'
+  | 'INDIVIDUAL_DEVOLUCION'
+  | 'MANCOMUNADO_DEVOLUCION'
+
 export type TipoDocumento = 'DNI' | 'CE' | 'DIP'
+export type Sexo = '' | 'M' | 'F'
 
 export type NivelEducacion = '' | 'SECUNDARIA' | 'TECNICA' | 'SUPERIOR' | 'UNIVERSITARIA'
 export type EstadoCivil = '' | 'SOLTERO' | 'CASADO' | 'VIUDO' | 'DIVORCIADO'
@@ -11,8 +24,15 @@ export type EntregaCronograma = 'OFICINA' | 'CORREO'
 export type Afiliacion = '' | 'AFILIAR' | 'DESAFILIAR'
 export type SiNo = '' | 'SI' | 'NO'
 
-export interface DatosSolicitud {
+export type OpcionPagoAnticipado = '' | 'CUOTA' | 'PLAZO'
+export type TipoActividadRiesgo = '' | 'AFICIONADO' | 'PROFESIONAL'
+
+export interface DatosSolicitud extends Record<ClaveDeuda, string>, Record<ClaveSalud, RespuestaSalud> {
+  formato: Formato
+  tipoSeguro: TipoSeguro
+
   fechaAfiliacion: string
+  localidad: string
   codigoJefe: string
   jefeNombre: string
   asesorNombre: string
@@ -31,6 +51,8 @@ export interface DatosSolicitud {
   tipoDoc: TipoDocumento
   numDoc: string
   fechaNac: string
+  sexo: Sexo
+  nacionalidad: string
   ruc: string
   apPaterno: string
   apMaterno: string
@@ -80,6 +102,8 @@ export interface DatosSolicitud {
   cyTipoDoc: TipoDocumento
   cyNumDoc: string
   cyFechaNac: string
+  cySexo: Sexo
+  cyNacionalidad: string
   cyApPaterno: string
   cyApMaterno: string
   cyNombre1: string
@@ -94,6 +118,7 @@ export interface DatosSolicitud {
   cyEmail: string
   cyTelefono: string
 
+  tienePatrimonio: boolean
   patInmuebleDir: string
   patInmueble: string
   patDepositosDesc: string
@@ -101,6 +126,7 @@ export interface DatosSolicitud {
   patOtrosDesc: string
   patOtros: string
 
+  tieneReferencias: boolean
   refPerNombre: string
   refPerTel1: string
   refPerTel2: string
@@ -140,16 +166,50 @@ export interface DatosSolicitud {
   evalTasa: string
   evalPlazo: string
   evalGracia: string
+
+  saludTalla: string
+  saludPeso: string
+  cySaludTalla: string
+  cySaludPeso: string
+  saludMesGestacion: string
+  saludCigarros: string
+  cySaludCigarros: string
+  saludActividad: string
+  saludActividadTipo: TipoActividadRiesgo
+
+  tieneCompraDeuda: boolean
+  subAnexo: string
+  subOpcionPago: OpcionPagoAnticipado
 }
 
 export interface DatosDerivados {
   titularNombreCompleto: string
   cyNombreCompleto: string
+  titularNombres: string
+  cyNombres: string
+  esMancomunado: boolean
+  importePrestamo: string
+  plazoMeses: string
+  tipoPrestamo: string
+  domicilioCompleto: string
+  cyDomicilioCompleto: string
+  suscritoDia: string
+  suscritoMes: string
+  suscritoAnio: string
+  subFecha: string
+  subTotalPre: string
+  subTotalTar: string
+  subTotal: string
+  localidadFecha: string
 }
 
 export type DatosPdf = DatosSolicitud & DatosDerivados
 
 export type ClaveDato = keyof DatosSolicitud
+
+export type ClaveBooleana = {
+  [K in keyof DatosPdf]: DatosPdf[K] extends boolean ? K : never
+}[keyof DatosPdf]
 
 export type ClaveTexto = {
   [K in keyof DatosPdf]: DatosPdf[K] extends string ? K : never
@@ -157,6 +217,7 @@ export type ClaveTexto = {
 
 interface CampoBase {
   pagina: number
+  soloSi?: ClaveBooleana
   clave: ClaveTexto
   x: number
   y: number
@@ -166,6 +227,7 @@ export interface CampoTexto extends CampoBase {
   tipo: 'texto'
   ancho: number
   alto: number
+  tamano?: number
   formato?: 'fecha' | 'minusculas'
   centrar?: boolean
 }
@@ -181,6 +243,7 @@ export interface CampoCeldas extends CampoBase {
 export interface CampoFijo {
   tipo: 'fijo'
   pagina: number
+  soloSi?: ClaveBooleana
   x: number
   y: number
   lado: number

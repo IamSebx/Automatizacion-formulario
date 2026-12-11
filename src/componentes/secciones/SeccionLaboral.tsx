@@ -15,7 +15,8 @@ export function SeccionLaboral({ datos, onCambio }: PropsSeccion) {
           onCambio={(valor) => onCambio('labTipo', valor)}
         />
         <CampoEntrada
-          etiqueta="Centro de trabajo"
+          etiqueta="Centro de trabajo actual"
+          ayuda="También se usa como institución en el Anexo C"
           valor={datos.labCentro}
           onCambio={(valor) => onCambio('labCentro', valor)}
           columnas={2}

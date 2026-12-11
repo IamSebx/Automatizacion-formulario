@@ -1,10 +1,10 @@
 import { PDFDocument, PDFName, StandardFonts, rgb } from 'pdf-lib'
 import type { PDFFont, PDFPage } from 'pdf-lib'
-import { CAMPOS } from './campos'
-import { formatearFecha, prepararDatos } from './reglas'
+import { supabase } from '../servicios/supabase'
+import { FORMATOS } from './formatos'
+import { campoOculto, formatearFecha, prepararDatos } from './reglas'
 import type { CampoCeldas, CampoMarca, CampoTexto, DatosSolicitud } from './tipos'
 
-const RUTA_PLANTILLA = `${import.meta.env.BASE_URL}plantillas/sin-seguro.pdf`
 const TINTA = rgb(0.05, 0.08, 0.25)
 const TAMANO_LETRA = 8
 const TAMANO_MINIMO = 5
@@ -14,15 +14,33 @@ function desdeAbajo(pagina: PDFPage, yDesdeArriba: number): number {
   return pagina.getHeight() - yDesdeArriba
 }
 
-async function cargarPlantilla(): Promise<ArrayBuffer> {
-  const respuesta = await fetch(RUTA_PLANTILLA)
-  if (!respuesta.ok) {
-    throw new Error(`No se encontró la plantilla (HTTP ${respuesta.status}). ¿Está en public/plantillas/sin-seguro.pdf?`)
+const plantillasEnMemoria = new Map<string, Promise<ArrayBuffer>>()
+
+async function descargarDeSupabase(archivo: string, nombre: string): Promise<ArrayBuffer> {
+  const { data, error } = await supabase!.storage.from('plantillas').download(archivo)
+  if (error || !data) {
+    throw new Error(`No se pudo descargar la plantilla del formato ${nombre} (${archivo}). ¿Está subida al bucket "plantillas"?`)
   }
-  return respuesta.arrayBuffer()
+  return data.arrayBuffer()
 }
 
-/** "2026-10-22" -> "22102026" (para las 8 casillas DD MM AAAA). */
+function cargarPlantilla(archivo: string, nombre: string): Promise<ArrayBuffer> {
+  const guardada = plantillasEnMemoria.get(archivo)
+  if (guardada) return guardada
+  const descarga = (
+    supabase
+      ? descargarDeSupabase(archivo, nombre)
+      : Promise.reject(new Error('Falta configurar Supabase en .env.local para descargar las plantillas.'))
+  ).catch(
+    (error: unknown) => {
+      plantillasEnMemoria.delete(archivo)
+      throw error
+    },
+  )
+  plantillasEnMemoria.set(archivo, descarga)
+  return descarga
+}
+
 function fechaEnDigitos(iso: string): string {
   return formatearFecha(iso).replaceAll('/', '')
 }
@@ -38,7 +56,6 @@ function aplicarFormato(texto: string, formato: CampoTexto['formato']): string {
   }
 }
 
-/** Achica la letra lo necesario para que el texto entre en el ancho disponible. */
 function tamanoQueEntra(texto: string, fuente: PDFFont, anchoDisponible: number, tamanoBase = TAMANO_LETRA): number {
   const ancho = fuente.widthOfTextAtSize(texto, tamanoBase)
   if (ancho <= anchoDisponible) return tamanoBase
@@ -47,7 +64,7 @@ function tamanoQueEntra(texto: string, fuente: PDFFont, anchoDisponible: number,
 
 function dibujarTexto(pagina: PDFPage, campo: CampoTexto, valor: string, fuente: PDFFont): void {
   const texto = aplicarFormato(valor, campo.formato)
-  const tamano = tamanoQueEntra(texto, fuente, campo.ancho - MARGEN * 2)
+  const tamano = tamanoQueEntra(texto, fuente, campo.ancho - MARGEN * 2, campo.tamano)
   const anchoTexto = fuente.widthOfTextAtSize(texto, tamano)
 
   const x = campo.centrar ? campo.x + (campo.ancho - anchoTexto) / 2 : campo.x + MARGEN
@@ -115,23 +132,23 @@ function debeMarcarse(campo: CampoMarca, valor: string): boolean {
 
 export async function generarPdf(datosOriginales: DatosSolicitud): Promise<Uint8Array> {
   const datos = prepararDatos(datosOriginales)
-  const pdf = await PDFDocument.load(await cargarPlantilla())
+  const formato = FORMATOS[datos.formato] ?? FORMATOS.SIN_SEGURO
+  const pdf = await PDFDocument.load((await cargarPlantilla(formato.archivo, formato.nombre)).slice(0))
   quitarAnotaciones(pdf)
   const fuente = await pdf.embedFont(StandardFonts.Helvetica)
   const fuenteNegrita = await pdf.embedFont(StandardFonts.HelveticaBold)
   const paginas = pdf.getPages()
 
-  for (const campo of CAMPOS) {
+  for (const campo of formato.campos) {
     const pagina = paginas[campo.pagina - 1]
     if (!pagina) continue
+
+    if (campoOculto(campo, datos)) continue
 
     if (campo.tipo === 'fijo') {
       dibujarX(pagina, campo.x, campo.y, campo.lado, fuenteNegrita)
       continue
     }
-
-    if (!datos.tieneConyuge && campo.clave.startsWith('cy')) continue
-    if (!datos.tieneFiador && campo.clave.startsWith('fia')) continue
 
     const valor = datos[campo.clave].trim()
     if (!valor) continue

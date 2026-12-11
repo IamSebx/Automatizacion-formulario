@@ -1,10 +1,11 @@
-import { ESTADOS_CIVILES, NIVELES_EDUCACION, TIPOS_DOCUMENTO } from '../../datos/opciones'
+import { ESTADOS_CIVILES, NIVELES_EDUCACION, SEXOS, TIPOS_DOCUMENTO } from '../../datos/opciones'
 import { CampoEntrada } from '../CampoEntrada'
 import { CampoSeleccion } from '../CampoSeleccion'
 import type { PropsSeccion } from './tipos'
 
 export function SeccionPersonal({ datos, onCambio }: PropsSeccion) {
   const esDni = datos.tipoDoc === 'DNI'
+  const conSeguro = datos.formato === 'CON_SEGURO'
   const seEnviaPorCorreo = datos.cronograma === 'CORREO' || datos.envioElectronico === 'AFILIAR'
 
   return (
@@ -33,6 +34,21 @@ export function SeccionPersonal({ datos, onCambio }: PropsSeccion) {
           valor={datos.fechaNac}
           onCambio={(valor) => onCambio('fechaNac', valor)}
         />
+        {conSeguro && (
+          <>
+            <CampoSeleccion
+              etiqueta="Sexo"
+              valor={datos.sexo}
+              opciones={SEXOS}
+              onCambio={(valor) => onCambio('sexo', valor)}
+            />
+            <CampoEntrada
+              etiqueta="Nacionalidad"
+              valor={datos.nacionalidad}
+              onCambio={(valor) => onCambio('nacionalidad', valor)}
+            />
+          </>
+        )}
         <CampoEntrada
           etiqueta="RUC personal"
           valor={datos.ruc}

@@ -23,3 +23,11 @@ dist-ssr
 *.sln
 *.sw?
 *.pdf
+
+# Variables de entorno (claves de Supabase)
+.env
+.env.*
+!.env.example
+
+# Plantillas PDF originales (se sirven desde Supabase Storage, nunca desde public/)
+plantillas-privadas/

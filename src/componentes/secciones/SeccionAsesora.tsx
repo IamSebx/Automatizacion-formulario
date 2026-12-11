@@ -17,6 +17,12 @@ export function SeccionAsesora({ datos, onCambio }: PropsSeccion) {
           requerido
         />
         <CampoEntrada
+          etiqueta="Localidad (donde se suscribe)"
+          valor={datos.localidad}
+          onCambio={(valor) => onCambio('localidad', valor)}
+          requerido
+        />
+        <CampoEntrada
           etiqueta="Código jefe de venta"
           valor={datos.codigoJefe}
           onCambio={(valor) => onCambio('codigoJefe', valor)}

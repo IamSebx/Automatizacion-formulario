@@ -146,3 +146,192 @@
 .campo input::placeholder {
   color: #9aa4b2;
 }
+
+.tabla-deuda-contenedor {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.tabla-deuda {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.tabla-deuda caption {
+  text-align: left;
+  font-weight: 600;
+  color: var(--azul);
+  padding: 4px 0 8px;
+}
+.tabla-deuda th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--texto-suave);
+  padding: 0 4px 4px;
+}
+.tabla-deuda td {
+  padding: 3px 4px;
+}
+.tabla-deuda td:first-child {
+  width: 28px;
+  color: var(--texto-suave);
+}
+.tabla-deuda input,
+.tabla-deuda select {
+  width: 100%;
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: var(--superficie);
+  text-transform: uppercase;
+}
+.tabla-deuda input:disabled {
+  background: var(--fondo);
+}
+.tabla-deuda input::placeholder {
+  color: #9aa4b2;
+}
+.tabla-deuda tfoot td {
+  padding-top: 8px;
+  color: var(--texto-suave);
+}
+.tabla-deuda .total {
+  font-weight: 600;
+  color: var(--texto);
+}
+.total-general {
+  margin: 0 0 14px;
+}
+.tabla-deuda th:nth-child(3),
+.tabla-deuda td:nth-child(3) {
+  width: 84px;
+}
+.tabla-deuda th:nth-child(6),
+.tabla-deuda td:nth-child(6) {
+  width: 70px;
+}
+
+.selector-formato {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+.selector-formato-titulo {
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.selector-formato button {
+  font: inherit;
+  padding: 8px 16px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto);
+  cursor: pointer;
+}
+.selector-formato button:hover {
+  border-color: var(--azul);
+}
+.selector-formato button.activo {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: white;
+  font-weight: 600;
+}
+
+.tabla-salud {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.tabla-salud th,
+.tabla-salud td {
+  border-bottom: 1px solid var(--borde);
+  padding: 0.45rem 0.5rem;
+  vertical-align: middle;
+}
+
+.tabla-salud thead th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.tabla-salud tbody th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.tabla-salud td {
+  white-space: nowrap;
+  width: 7.5rem;
+}
+
+.respuestas {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.respuestas label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+}
+
+.cabecera-salud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.boton-secundario {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--azul);
+  border-radius: 6px;
+  background: var(--superficie);
+  color: var(--azul);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.boton-secundario:hover {
+  background: #eef3fa;
+}
+
+.login {
+  display: flex;
+  justify-content: center;
+  padding-top: 12vh;
+}
+.login-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 360px;
+}
+.login-tarjeta h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--azul);
+}
+.login-tarjeta .campo input {
+  text-transform: none;
+}
+
+.barra-usuario {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}

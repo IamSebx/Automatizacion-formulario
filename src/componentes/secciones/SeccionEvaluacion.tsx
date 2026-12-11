@@ -1,11 +1,11 @@
 import { OPCIONES_SI_NO } from '../../datos/opciones'
-import { sugerenciasEvaluacion } from '../../pdf/reglas'
+import { calcularSugerencias } from '../../pdf/reglas'
 import { CampoEntrada } from '../CampoEntrada'
 import { CampoSeleccion } from '../CampoSeleccion'
 import type { PropsSeccion } from './tipos'
 
 export function SeccionEvaluacion({ datos, onCambio }: PropsSeccion) {
-  const sugerencias = sugerenciasEvaluacion(datos)
+  const sugerencias = calcularSugerencias(datos)
 
   return (
     <fieldset className="seccion">

@@ -17,12 +17,13 @@ export function nombreArchivoSolicitud(datos: DatosSolicitud): string {
     .map((parte) =>
       parte
         .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '') 
-        .replace(/[^a-zA-Z0-9]+/g, '_') 
-        .replace(/^_+|_+$/g, '')         
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '')
         .toUpperCase(),
     )
     .filter(Boolean)
 
-  return `Solicitud_${partes.join('_')}.pdf`
+  const formato = datos.formato === 'CON_SEGURO' ? 'ConSeguro' : 'SinSeguro'
+  return `Solicitud_${formato}_${partes.join('_')}.pdf`
 }

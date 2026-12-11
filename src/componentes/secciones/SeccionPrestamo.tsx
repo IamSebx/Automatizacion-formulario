@@ -12,7 +12,10 @@ export function SeccionPrestamo({ datos, onCambio }: PropsSeccion) {
           etiqueta="Tipo de operación"
           valor={datos.tipoOperacion}
           opciones={TIPOS_OPERACION}
-          onCambio={(valor) => onCambio('tipoOperacion', valor)}
+          onCambio={(valor) => {
+            onCambio('tipoOperacion', valor)
+            if (valor === 'SUBROGADO') onCambio('tieneCompraDeuda', true)
+          }}
           requerido
         />
         <CampoEntrada
